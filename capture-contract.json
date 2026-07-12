@@ -1,0 +1,44 @@
+{
+  "object_type": "INVOCORDER_CAPTURE_CONTRACT",
+  "schema_version": "0.1.0",
+  "contract_version": "0.1.0",
+  "required_record_classes": [
+    "MachineActionRecord",
+    "OmissionRecord",
+    "ReplayBundle",
+    "BundleIntegrityResult"
+  ],
+  "mandatory_rules": [
+    "Every machine action must produce at least one boundary record.",
+    "Every unavailable, skipped, failed, redacted, truncated, or out-of-scope capture condition must produce an omission record.",
+    "Every session must compile a replay bundle.",
+    "Every replay bundle must bind its machine-action records and omissions.",
+    "Every integrity claim must be independently verifiable.",
+    "Integrity must never be represented as truth, safety, authorization, or admissibility."
+  ],
+  "required_boundary_fields": [
+    "kind",
+    "name",
+    "direction"
+  ],
+  "required_record_fields": [
+    "object_type",
+    "schema_version",
+    "capture_contract_version",
+    "session_id",
+    "record_id",
+    "sequence",
+    "timestamp",
+    "boundary",
+    "payload",
+    "previous_record_hash",
+    "record_hash"
+  ],
+  "non_claims": {
+    "proves_truth": false,
+    "proves_safety": false,
+    "proves_authorization": false,
+    "proves_admissibility": false,
+    "proves_external_reality": false
+  }
+}

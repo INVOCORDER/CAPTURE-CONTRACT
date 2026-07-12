@@ -1,0 +1,21 @@
+{
+  "name": "@invocorder/capture-contract",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "Apache-2.0",
+  "files": [
+    "*.md",
+    "LICENSE",
+    "VERSION",
+    "capture-contract.json",
+    "scripts"
+  ],
+  "scripts": {
+    "test": "node scripts/verify-contract.mjs",
+    "verify": "node scripts/verify-contract.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
